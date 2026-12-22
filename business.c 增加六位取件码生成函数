@@ -1,0 +1,17 @@
+git config user.name "yasmine08072312"
+git config user.email "Yasmine@shu.edu.cn"
+#include "package.h"
+
+int generatePickupCode(char *code)
+{
+    if (code == NULL) {
+        return -1;
+    }
+    
+    for (int i = 0; i < 6; i++) {
+        code[i] = '0' + rand() % 10;
+    }
+    code[6] = '\0';
+
+    return 0;
+}
