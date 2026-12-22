@@ -1,5 +1,7 @@
-# c-Parcle-Pickup-Station-system
+# c-Parcel-Pickup-Station-system
+
 C语言课程设计：快递驿站包裹管理系统
+
 ## 一、题目与自选场景
 
 - **题目**：信息管理系统设计与实现（C 语言期末课程设计）
@@ -43,7 +45,7 @@ C语言课程设计：快递驿站包裹管理系统
 在仓库根目录执行：
 
 ```bash
-gcc package.h list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wall
+gcc list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wall
 ./express.exe
 ```
 
@@ -65,8 +67,6 @@ gcc package.h list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wal
 
 ## 四、小组成员及分工
 
-> 姓名、学号待填：【待填：姓名/学号】
-
 | 成员  | 角色       | 独占文件                            | 负责内容                                                     |
 | --- | -------- | ------------------------------- | -------------------------------------------------------- |
 | 李梓芊 | 组长 / 数据层 | `list.c`、`fileio.c`、`package.h` | 定义 `Package` 结构体与状态码，实现链表创建、插入、删除、查找、销毁及文件加载保存，维护公共头文件接口 |
@@ -84,9 +84,7 @@ gcc package.h list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wal
 
 ## 五、样例数据说明
 
-|                                       |                |
-| ------------------------------------- | -------------- |
-| 样例数据文件：`packages.txt`，一行一条记录，字段用竖线 \` | \` 分隔，共 7 个字段： |
+样例数据文件：`packages.txt`，一行一条记录，字段之间用竖线 `|` 分隔，共 7 个字段：
 
 ```
 运单号|收件人|手机号|货架位|入库时间|取件状态|取件码
@@ -103,4 +101,5 @@ YT9876543210|李娜|13912345678|B-02-05|2026-11-03|1|4672
 | 入库时间 | `YYYY-MM-DD`，字典序即时间序 | `2026-11-02`   |
 | 取件状态 | `0` 在库待取，`1` 已取件     | `0`            |
 | 取件码  | 4 位数字字符串，入库时自动生成且唯一  | `8231`         |
-`packages.txt` 提供 12 条记录，覆盖在库/已取件两种状态、不同货架位与不同入库日期，可直接用于加载、查询、排序、统计和超时提醒测试。超时清单导出文件为 `overdue.txt`
+
+`packages.txt` 提供 12 条记录，覆盖在库/已取件两种状态、不同货架位与不同入库日期，可直接用于加载、查询、排序、统计和超时提醒测试。超时清单导出文件为 `overdue.txt`。
