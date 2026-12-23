@@ -32,20 +32,21 @@ C语言课程设计：快递驿站包裹管理系统
 ### 环境
 
 - 操作系统：Windows
-- 编译环境：本组采用混合环境——**部分成员使用 Visual Studio 2022，部分成员使用 GCC / MinGW-w64**。两种环境编译出的程序功能一致，均已通过测试。
+- 编译环境：本组采用混合环境——**部分成员使用 Visual Studio 2022，部分成员使用 GCC / MinGW-w64**。最终提交前需要在两种环境下分别编译验证，确保功能一致。
 
 ### 方式一：Visual Studio 2022（组内部分成员使用）
 
-1. 新建"空项目"，把 `package.h`、`list.c`、`fileio.c`、`business.c`、`stats.c`、`ui.c`、`main.c` 添加到"源文件/头文件"。
-2. 将 `packages.txt` 复制到生成的可执行程序所在目录（即工作目录）。
-3. 生成 → 生成解决方案（Ctrl+Shift+B），再按 F5 运行。
+1. 新建"空项目"，把 `package.h`、`ui.h`、`list.c`、`fileio.c`、`business.c`、`stats.c`、`ui.c`、`main.c` 添加到"源文件/头文件"。
+2. 在 项目属性 → C/C++ → 命令行 → 附加选项 中添加 `/utf-8`，统一中文字符串字面量的编码。
+3. 将 `packages.txt` 复制到生成的可执行程序所在目录（即工作目录）。
+4. 生成 → 生成解决方案（Ctrl+Shift+B），再按 F5 运行。
 
 ### 方式二：GCC / MinGW 命令行（组内部分成员使用）
 
 在仓库根目录执行：
 
 ```bash
-gcc list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wall
+gcc -std=c99 -Wall -Wextra -o express.exe main.c ui.c list.c fileio.c business.c stats.c
 ./express.exe
 ```
 
@@ -55,7 +56,7 @@ gcc list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wall
 
 - 源码文件统一保存为 **UTF-8 编码（带 BOM）**，保证中文提示语在 VS 和 GCC 下都不乱码。
 - 只使用标准 C 语法（C99 及以上），不用编译器特有扩展函数：文件操作统一用 `fopen`、`fgets`、`sscanf`、`fprintf`（不用 `fopen_s`/`scanf_s`），字符串比较统一用 `strcmp`（不用 `stricmp`/`strcasecmp`）。
-- 不依赖 Windows 专有头文件或路径写法；项目路径和文件名使用英文，避免中文路径引发编码问题。
+- 不依赖 Windows 专有的文件/路径接口；只有 `main.c` 在 `#ifdef _WIN32` 中使用 `SetConsoleOutputCP`/`SetConsoleCP` 把控制台设为 UTF-8。项目路径和文件名使用英文，避免中文路径引发编码问题。
 - 每次提交前，除在自己的编译器上编译通过外，还要用**另一种编译器**验证一次（VS 成员用 gcc 试编，GCC 成员用 VS 打开项目试编），确认两边都能生成可执行程序。
 - 最终交付的可执行程序由界面集成层成员统一编译生成，并附编译运行说明。
 
@@ -72,7 +73,7 @@ gcc list.c fileio.c business.c stats.c ui.c main.c -o express.exe -Wall
 | 李梓芊 | 组长 / 数据层 | `list.c`、`fileio.c`、`package.h` | 定义 `Package` 结构体与状态码，实现链表创建、插入、删除、查找、销毁及文件加载保存，维护公共头文件接口 |
 | 张墨妍 | 业务层      | `business.c`                    | 入库、取件、修改、多条件查询、取件码生成，处理查无结果与重复运单提示                       |
 | 丁小西 | 统计与特色层   | `stats.c`                       | 按时间/货架位排序、状态统计、货架空位查询、超时滞留提醒与导出、日期间隔计算                   |
-| 戚姝婷 | 界面与集成层   | `main.c`、`ui.c`、文档              | 菜单显示与输入校验、主函数集成、README、测试用例表、设计报告整理与里程碑标签管理              |
+| 戚姝婷 | 界面与集成层   | `main.c`、`ui.c`、`ui.h`、文档              | 菜单显示与输入校验、主函数集成、README、测试用例表、设计报告整理与里程碑标签管理              |
 
 协作约定：
 
@@ -108,3 +109,13 @@ YT9876543210|李娜|13912345678|B-02-05|2026-11-03|1|4672
 
 - [分工说明](docs/分工说明.md)
 - [开发计划](docs/开发计划.md)
+- [接口需求](docs/接口需求.md)
+- [测试用例表](docs/测试用例表.md)
+- [开发日志](docs/开发日志.md)
+- [编译运行说明](docs/编译运行说明.md)
+- [小组分工与贡献表](docs/小组分工与贡献表.md)
+- [AI使用说明](docs/AI使用说明.md)
+- [设计报告](docs/设计报告.md)
+- [D 讲解视频提纲](docs/讲解视频提纲-戚姝婷.md)
+
+> 完整编译步骤和常见问题见 [编译运行说明](docs/编译运行说明.md)。测试用例表和设计报告中标注“待联调”的部分，需要 A/B/C 的模块合入后由 D 完成整机测试再填写。
