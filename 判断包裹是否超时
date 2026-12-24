@@ -1,0 +1,24 @@
+/*
+ * 判断包裹是否超时。
+ * inTime：入库时间
+ * now：当前时间
+ * timeoutSeconds：规定的滞留秒数
+ */
+int isTimeout(time_t inTime, time_t now, int timeoutSeconds)
+{
+    double elapsed;
+
+    if (timeoutSeconds <= 0)
+	{
+        return -1;
+    }
+
+    elapsed = difftime(now, inTime);
+
+    if (elapsed > timeoutSeconds) 
+	{
+        return 1;
+    }
+
+    return 0;
+}
