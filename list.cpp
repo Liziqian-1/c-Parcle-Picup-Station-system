@@ -1,4 +1,3 @@
-/* list.cpp —— 单链表基础操作（C++ 语法，手写结点，不使用 STL 容器） */
 #include "package.h"
 
 /* 尾插一个包裹结点；成功返回 STATUS_OK */
@@ -67,8 +66,6 @@ int listLength(Package *head)
     }
     return n;
 }
-
-/* 释放整条链表，并把头指针置为 nullptr（防止野指针） */
 void listDestroy(Package *&head)
 {
     while (head != nullptr) {
