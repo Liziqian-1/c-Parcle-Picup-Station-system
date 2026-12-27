@@ -215,7 +215,7 @@ int main(void)
                 if (status >= 0) {
                     printResult(STATUS_OK, "包裹信息已保存到 packages.txt。");
                 } else {
-                    printResult(STATUS_ERROR, nullptr);
+                    std::puts("操作失败：无法保存到 packages.txt，请检查文件是否可写。");
                 }
                 break;
             default:
