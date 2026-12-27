@@ -5,20 +5,22 @@
 ## 一、D（戚姝婷，界面与集成层）
 
 - **使用的工具**：DeepSeek Harness 中的 AI 编程助手（DeepSeek harness，deepseek-flash 模型）。
-- **使用时间**：2026-12-23（D 的文档和界面代码起草、核对阶段）；2026-12-24（D2 自动化隔离测试脚本和 D2 文档）。
+- **使用时间**：2026-12-23（D 的文档和界面代码起草、核对阶段）；2026-12-24（D2 自动化隔离测试脚本和 D2 文档）；2026-12-27（D3 按 A 的 C++11 接口移植 D 的代码、更新测试和文档）。
 - **用途**：
   1. 帮助阅读《期末课程设计说明2026》，把要求拆成需要提交的材料清单。
   2. 梳理和修改 D 负责的文档：README 的排版与文字修正、`docs/分工说明.md`、`docs/开发计划.md`、`docs/接口需求.md`、`docs/测试用例表.md`、`docs/编译运行说明.md`、`docs/开发日志.md`、`docs/小组分工与贡献表.md`、`docs/设计报告.md`。
-  3. 辅助起草 D 的界面/集成代码 `main.c`、`ui.c`、`ui.h`：主菜单和子菜单显示、`fgets` + `strtol` 输入校验、状态码统一提示、退出保存和释放链表的调度；并辅助检查边界情况。
+  3. 辅助起草和修改 D 的界面/集成代码：先是 `main.c`、`ui.c`、`ui.h` 初稿，D3 按 A 的 C++11 `package.h` 移植为 `main.cpp`、`ui.cpp`（改用 `std::string`、`Package *&head`、`loadFromFile` 返回条数、`saveToFile` 返回条数、`listDestroy`）；主菜单/子菜单、`fgets` + `strtol` 输入校验、状态码统一提示和退出保存/释放的调度由 AI 协助改写。
   4. 生成测试思路（菜单非法输入、EOF、状态码 0/1/-1、超时清单 Y/N 输入、缺失数据文件等），D 用测试桩实际运行验证。
-  5. D2 阶段辅助起草 `tests/ui/` 的自动化隔离测试脚本和测试桩（`run_ui_tests.ps1`、`mock/mock_package.h`、`mock/mock_modules.c`）；测试桩只模拟返回值，不是正式业务实现。
-- **AI 生成或辅助生成的内容**：上述文档初稿和 `main.c`、`ui.c`、`ui.h` 初稿；测试用例、测试思路和 `tests/ui` 的脚本/桩初稿。文档中的成员姓名、角色、样例数据、接口约定来自仓库 README、样例数据和组内确认，不是 AI 编造的。
+  5. D2 阶段辅助起草 `tests/ui/` 的自动化隔离测试脚本和测试桩；D3 把测试改为 **真实 A 数据层（package.h、list.cpp、fileio.cpp）+ 只替换 B/C 的桩（mock_modules.cpp）**，测试脚本用 `g++ -std=c++11` 编译，并检查真实 `packages.txt` 的加载和保存。
+  6. 辅助核对 A 提交后的 README C/C++ 混用之处，按实际 `package.h`/`.cpp` 实现更新 D 负责的 README、编译运行说明、分工说明、测试用例表、贡献表和报告。
+- **AI 生成或辅助生成的内容**：上述文档初稿和修改稿、`main.cpp`、`ui.cpp`、`ui.h` 的初稿/移植稿；测试用例、测试思路和 `tests/ui` 的脚本/桩初稿。文档中的成员姓名、角色、样例数据、接口约定来自仓库 README、样例数据和组内确认，不是 AI 编造的；A 的 `package.h`/`list.cpp`/`fileio.cpp` 是 A 本人的提交，不是 AI 代写或 D 修改的。
 - **D 的核对和修改情况**：
-  - 逐条对照课程设计说明、仓库 README 和已经确认的接口约定修改文档：例如把旧方案中的 `Node` / 字符串状态改为仓库现有的 `Package` / `0/1`，取件码统一为 README 的 4 位；删除 README 中已经过时的“姓名待填”提示；修正编译命令和损坏的表格。相关提交见 `6fb059d`、`b09fc8d`、`af232d4`。
-  - 用 w64devkit GCC 16.2.0 编译通过 `main.c`、`ui.c`（`-std=c99 -Wall -Wextra` 无警告），并用 `tests/ui/mock` 的桩模块运行界面流程的隔离测试，结果记录在 `docs/测试用例表.md` 第三节。
-  - 2026-12-24 在 Windows PowerShell 5.1 下运行 `tests/ui/run_ui_tests.ps1`，9 组隔离测试全部通过；脚本最初缺少 UTF-8 BOM 的分析错误和系统执行策略问题也在开发日志中记录并解决。
-  - 待 A/B/C 的 `package.h`、`list.c`、`fileio.c`、`business.c`、`stats.c` 合入后，D 还需要按实际接口继续核对 `main.c` 的调用，并在整机测试中修改发现的问题。
-- **没有使用 AI 的部分**：D 没有代写或修改核心单链表操作和文件读写的实现（`list.c`、`fileio.c` 属于 A），没有修改 B 的 `business.c` 和 C 的 `stats.c`。D 的讲解视频需要讲清楚自己负责的菜单循环、输入校验和集成逻辑，不能只照读 AI 生成的内容。
+  - 逐条对照课程设计说明、仓库 README 和已经确认的接口约定修改文档：例如按仓库 README 统一 `Package` / `0/1` / 4 位取件码；删除 README 中已经过时的“姓名待填”提示；修正编译命令和损坏的表格。相关提交见 `6fb059d`、`b09fc8d`、`af232d4`。
+  - D2 用 w64devkit GCC 16.2.0 编译通过当时的 `main.c`、`ui.c`（`-std=c99 -Wall -Wextra` 无警告），9 组隔离测试通过；相关脚本的 BOM 问题和 PowerShell 执行策略问题在开发日志中记录并解决。
+  - 2026-12-27 A 提交 `package.h`、`list.cpp`、`fileio.cpp` 后，D 按 A 的 C++11 接口改写了 `main.cpp` 的调用（`loadFromFile(head, DATA_FILE)` 返回条数、`saveToFile` 返回条数、`listDestroy(head)`），把 B/C 需要的 C++ 原型写入 `docs/接口需求.md`，并在 `main.cpp` 中临时前置声明（A 尚未补进 `package.h`）。
+  - 同一天用 w64devkit g++ 16.2.0 和 `tests/ui/run_ui_tests.ps1 -Gxx` 运行 **真实 A 数据层 + D 界面 + B/C 测试桩** 的 9 组测试，全部通过；同时检查了 `packages.txt` 加载 12 条和退出保存后的行数。测试结果记录在 `docs/测试用例表.md` 第三节。
+  - 仍待 B 的 `business.cpp`、C 的 `stats.cpp` 合入后按实际接口继续核对 `main.cpp`，并做整机测试；A 尚未把 B/C 原型补进 `package.h`，README 合并后的 C 语言旧表述已由 D 按 C++ 实际代码修正。
+- **没有使用 AI 的部分**：D 没有代写或修改核心单链表操作和文件读写的实现（`list.cpp`、`fileio.cpp` 属于 A，是 A 的提交），没有修改 B 的 `business.cpp` 和 C 的 `stats.cpp`。D 的讲解视频需要讲清楚自己负责的菜单循环、输入校验和集成逻辑，不能只照读 AI 生成的内容。
 
 ## 二、A（李梓芊，数据层）
 
