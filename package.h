@@ -37,4 +37,40 @@ int      loadFromFile(Package *&head, const std::string &path);
 /* 将链表全部写回文件（覆盖方式）；返回写入条数，失败返回 STATUS_ERROR */
 int      saveToFile(Package *head, const std::string &path);
 
+/* ---------- 业务层操作（由 B 在 business.cpp 中实现） ---------- */
+
+/* 菜单1：包裹入库（查重+生成4位唯一取件码+尾插）；成功 STATUS_OK，重复或非法输入 STATUS_ERROR */
+int      addPackage(Package *&head);
+/* 菜单2：包裹取件（按运单号删除）；成功 STATUS_OK，未找到 STATUS_NOTFOUND，其他失败 STATUS_ERROR */
+int      deletePackage(Package *&head);
+/* 菜单3：修改包裹信息（取件码不可改）；成功 STATUS_OK，未找到 STATUS_NOTFOUND，失败 STATUS_ERROR */
+int      modifyPackage(Package *&head);
+/* 菜单4-1：按运单号查询并打印；有结果 STATUS_OK，无结果 STATUS_NOTFOUND */
+int      queryByWaybill(Package *head);
+/* 菜单4-2：按手机号查询并打印；有结果 STATUS_OK，无结果 STATUS_NOTFOUND */
+int      queryByPhone(Package *head);
+/* 菜单4-3：按货架位查询并打印；有结果 STATUS_OK，无结果 STATUS_NOTFOUND */
+int      queryByShelf(Package *head);
+/* 菜单4-4：显示全部包裹；有记录 STATUS_OK，空链表 STATUS_NOTFOUND */
+int      queryAllPackages(Package *head);
+/* 菜单7：显示各包裹的运单号与取件码；有记录 STATUS_OK，空链表 STATUS_NOTFOUND */
+int      showPickupCodes(Package *head);
+
+/* ---------- 统计与特色功能（由 C 在 stats.cpp 中实现） ---------- */
+
+/* 菜单5-1：按入库日期排序（只改内存链表顺序）；成功 STATUS_OK，空链表 STATUS_NOTFOUND */
+int      sortByDate(Package *&head);
+/* 菜单5-2：按货架位排序（只改内存链表顺序）；返回值同 sortByDate */
+int      sortByShelf(Package *&head);
+/* 菜单6：按取件状态统计并打印数量与占比；成功 STATUS_OK（空链表也正常输出） */
+int      countByStatus(Package *head);
+/* 菜单9：货架空位查询；完成 STATUS_OK，输入非法或失败 STATUS_ERROR */
+int      checkEmptyShelf(Package *head);
+/* 菜单8：打印入库超过3天且未取件的包裹；有超时 STATUS_OK，无超时 STATUS_NOTFOUND */
+int      showOverdue(Package *head);
+/* 超时清单导出到 path；成功 STATUS_OK，失败 STATUS_ERROR */
+int      exportOverdue(Package *head, const std::string &path);
+/* 计算两个 YYYY-MM-DD 日期之间的天数差（供超时判断使用） */
+int      daysBetween(const std::string &a, const std::string &b);
+
 #endif /* PACKAGE_H */
